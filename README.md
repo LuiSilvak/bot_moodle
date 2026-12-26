@@ -14,14 +14,12 @@ Um bot automatizado em Python que realiza o login em uma plataforma Moodle, aces
 ## 📋 Requisitos
 Antes de executar o projeto, certifique-se de que possui:
 1. Python 3.x instalado no sistema.
-2. Biblioteca **Selenium** instalada:
+2. Google Chrome instalado.
+3. Biblioteca **Selenium** 4.6 ou superior, que baixa sozinha o ChromeDriver compatível:
    
 ```bash
-   pip install selenium
+   pip install "selenium>=4.6"
 ```
-
-3. ChromeDriver compatível com sua versão do Google Chrome:
-- Baixar ChromeDriver
 
 
 ## 🛠️ Configuração
@@ -33,13 +31,7 @@ Antes de executar o projeto, certifique-se de que possui:
     cd bot_moodle
 ```
 
-2. Configure o caminho do ChromeDriver no arquivo bot_moodle.py:
-
-```bash
-    caminho_driver = "caminho/para/seu/chromedriver"
-```
-
-3. Utilize o Moodle demo para testes ou configure com suas credenciais:
+2. Utilize o Moodle demo para testes ou configure com suas credenciais:
 
 ```bash
     URL do Moodle Demo: https://sandbox.moodledemo.net/login/index.php
@@ -64,9 +56,9 @@ Antes de executar o projeto, certifique-se de que possui:
 
 ## 🔧 Estrutura do Código
 
-Configura o driver do Selenium para utilizar o ChromeDriver.
+Abre o Google Chrome controlado pelo Selenium.
 ```bash
-    configurar_driver(caminho_driver):
+    configurar_driver():
 ```
 
 Realiza o login na plataforma Moodle.
@@ -76,7 +68,7 @@ Realiza o login na plataforma Moodle.
 
 Procura um curso específico na lista e acessa sua página.
 ```bash
-    acessar_curso(driver, nome_curso):
+    acessar_curso(driver, url, nome_curso):
 ```
 
 Lista e exibe no console as seções disponíveis no curso.
